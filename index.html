@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>AI Master Academy</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc5;--blue:#6da8ff;--cyan:#65e0d0;--purple:#b49aff;--good:#72d6a2;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1e3760 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer} .app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:92px}
+header{padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#5b9dff,#9b79ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #477ce544}
+.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.avatar{border:1px solid var(--line);background:var(--panel);border-radius:50%;width:40px;height:40px;color:var(--cyan);font-weight:800}
+main{padding:8px 16px 24px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.6px;text-transform:uppercase;font-weight:800}
+h1{font-size:27px;line-height:1.18;margin:7px 0 8px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{padding:21px;border-radius:24px;background:linear-gradient(135deg,#1a3557,#25264f 75%,#382c65);border:1px solid #3c5680;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;font-size:130px;color:#ffffff0d;right:18px;top:-34px}.hero p{color:#d1def3;margin:0 0 16px;max-width:410px}
+.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:750;background:linear-gradient(135deg,#79b4ff,#8c91ff);color:#081426}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--blue);padding:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 22px}.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:17px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.tile{width:43px;height:43px;border-radius:14px;background:#233755;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.progress{height:7px;background:#26354d;border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;border-radius:20px}
+.pill{display:inline-flex;padding:4px 9px;border-radius:30px;background:#203552;color:#a9cbff;font-size:11px;font-weight:750}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:17px;min-height:115px;text-align:left;color:var(--text)}.feature .ico{font-size:24px;display:block;margin-bottom:7px}.feature small{color:var(--muted)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0d1728f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
+nav button{background:none;border:0;color:#8495af;font-size:10px;padding:5px 0;display:grid;justify-items:center;gap:3px}nav button span{font-size:20px}nav button.active{color:var(--cyan);font-weight:800}
+.screen{display:none}.screen.active{display:block}
+.lesson{display:flex;align-items:center;gap:12px}.lesson .meta{font-size:11px;color:var(--muted)}
+.lesson button{border:1px solid var(--line);background:#1d304b;color:var(--blue);border-radius:11px;padding:8px 10px;font-weight:700}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#0d1728;color:var(--text);padding:12px;border-radius:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+.code{font-family:ui-monospace,SFMono-Regular,monospace;background:#08101d;border:1px solid #263650;padding:13px;border-radius:13px;white-space:pre-wrap;color:#bde4ff;font-size:13px}
+.answer{display:block;width:100%;text-align:left;background:#101b2d;border:1px solid var(--line);padding:12px;border-radius:12px;color:var(--text);margin:8px 0}
+.answer.selected{border-color:var(--blue);background:#1c3150}.answer.correct{border-color:var(--good)}.answer.wrong{border-color:#ff8585}
+.notice{padding:12px;border-radius:13px;background:#192c43;color:#c9dcf7;font-size:13px}
+.back{background:none;border:0;color:var(--blue);padding:8px 0 14px;font-weight:700}
+@media(min-width:650px){main{padding:15px 24px 30px}header{padding-left:24px;padding-right:24px}.hero{padding:28px}.stats{gap:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div><div><strong>AI Master Academy</strong><small>Learn • Build • Grow</small></div></div><button class="avatar" onclick="show('profile')">A</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><div class="eyebrow">Your AI journey starts here</div><h1>Build your future<br>with Artificial Intelligence.</h1><p>Learn AI step by step, practise Python, explore prompts and build real projects — in simple Hinglish.</p><button class="btn" onclick="openLesson(0)">Continue learning&nbsp; →</button></div>
+<div class="stats"><div class="stat"><b id="statDone">0</b><span>Lessons done</span></div><div class="stat"><b id="statPct">0%</b><span>Course progress</span></div><div class="stat"><b id="statStreak">1</b><span>Learning streak*</span></div></div>
+<div class="section-head"><h2>Your learning path</h2><span class="pill">Beginner → Advanced</span></div>
+<div class="card"><div class="row"><div class="tile">🎯</div><div class="grow"><b>AI Foundations</b><div class="small muted">Understand AI, ML, data and models</div><div class="progress"><i id="foundationBar"></i></div></div><b id="foundationPct">0%</b></div></div>
+<div class="section-head"><h2>Explore academy</h2></div>
+<div class="grid2">
+<button class="feature" onclick="show('learn')"><span class="ico">📚</span><b>AI Classroom</b><br><small>Lessons & explanations</small></button>
+<button class="feature" onclick="show('python')"><span class="ico">💻</span><b>Python Lab</b><br><small>Code concepts & practice</small></button>
+<button class="feature" onclick="show('prompt')"><span class="ico">✨</span><b>Prompt Lab</b><br><small>Improve your prompts</small></button>
+<button class="feature" onclick="show('roadmap')"><span class="ico">🧭</span><b>Career Roadmap</b><br><small>Plan your AI career</small></button>
+</div>
+<p class="small muted">*Streak is a starter display; daily streak tracking is not enabled in this offline demo.</p>
+</section>
+
+<section id="learn" class="screen"><div class="eyebrow">AI classroom</div><h1>Learn step by step</h1><p class="muted">Short lessons. Simple language. Clear examples.</p><div id="lessonList"></div></section>
+<section id="lessonDetail" class="screen"><button class="back" onclick="show('learn')">← All lessons</button><div id="lessonContent"></div></section>
+
+<section id="quiz" class="screen"><div class="eyebrow">Knowledge check</div><h1>Quick quiz</h1><p class="muted">Choose the best answer. You’ll see an explanation.</p><div id="quizContent"></div></section>
+
+<section id="python" class="screen"><div class="eyebrow">Python lab</div><h1>Python practice</h1><p class="muted">Learn what the code means, then predict its output.</p><div class="card"><span class="pill">Practice 01 · print()</span><h3 style="margin-top:12px">What will this code display?</h3><div class="code">name = "Musab"<br>print("Hello", name)</div><div style="height:12px"></div><input id="pyAnswer" placeholder="Type the output here"><button class="btn" style="margin-top:10px" onclick="checkPython()">Check answer</button><p id="pyFeedback" class="small"></p></div><div class="card"><h3>Remember</h3><p class="muted">Python is a programming language. <b>print()</b> displays information on the screen. This lab checks beginner exercises; it is not a full Python compiler.</p></div></section>
+
+<section id="prompt" class="screen"><div class="eyebrow">Prompt engineering lab</div><h1>Make your prompt better</h1><p class="muted">A good prompt tells the AI its role, task, context and output format.</p><div class="card"><label class="small muted">Your basic prompt</label><textarea id="basicPrompt" placeholder="Example: Explain photosynthesis"></textarea><button class="btn" style="margin-top:10px" onclick="improvePrompt()">Build a stronger prompt</button><div id="promptResult" style="margin-top:14px"></div></div><div class="notice">Tip: Add your level, language, goal and the format you want. Never share passwords or private information in prompts.</div></section>
+
+<section id="roadmap" class="screen"><div class="eyebrow">Career roadmap</div><h1>Become an AI Engineer</h1><p class="muted">A practical learning sequence. Move at your own pace.</p><div id="roadmapList"></div></section>
+<section id="profile" class="screen"><div class="eyebrow">Your academy profile</div><h1>Learning progress</h1><div class="card"><h2 id="profileDone">0 lessons completed</h2><div class="progress"><i id="profileBar"></i></div><p class="muted small" id="profileText">Start your first lesson to build your progress.</p></div><div class="card"><h3>About this version</h3><p class="muted small">This is a mobile-first web app demo. Your lesson progress is saved on this device/browser. It does not yet have cloud sync, accounts, a full Python runtime or a published Android APK.</p><button class="btn secondary" onclick="resetProgress()">Reset progress</button></div></section>
+</main>
+<nav>
+<button class="active" data-screen="home" onclick="show('home')"><span>⌂</span>Home</button>
+<button data-screen="learn" onclick="show('learn')"><span>▤</span>Learn</button>
+<button data-screen="python" onclick="show('python')"><span>⌘</span>Python</button>
+<button data-screen="prompt" onclick="show('prompt')"><span>✧</span>Prompt Lab</button>
+<button data-screen="roadmap" onclick="show('roadmap')"><span>♧</span>Roadmap</button>
+</nav>
+</div>
+<script>
+const lessons=[
+["What is AI?","AI means Artificial Intelligence — computers doing tasks that normally need human-like intelligence.","Example: a map app suggesting a route, or a phone sorting photos. AI does not think exactly like a human; it finds patterns and follows learned or designed methods.","AI is a field of computer science that builds systems able to perform tasks such as recognising patterns, understanding language and making predictions.","AI basics"],
+["Types of AI","A simple way to classify AI is by what it can do.","Narrow AI is designed for specific tasks, such as translation or recommendations. Human-level general AI is a research concept, not something today's everyday apps have achieved.","Most AI tools you use today are Narrow AI.","AI basics"],
+["What is Machine Learning?","Machine Learning (ML) is a way for computers to learn patterns from examples or data.","Instead of writing every rule manually, we give a learning algorithm examples. It finds patterns and uses them to make predictions.","Example: learning from past house prices to estimate a new house price.","Machine Learning"],
+["Data and Datasets","Data is information. A dataset is an organised collection of data.","A dataset may contain rows and columns. In a student marks dataset, each row can represent one student and columns can represent subjects and marks.","Good data should be relevant, accurate and collected responsibly. Biased data can lead to unfair results.","Machine Learning"],
+["Algorithms","An algorithm is a step-by-step method for solving a problem.","A recipe is like an algorithm: follow clear steps to get a result. In ML, an algorithm learns patterns from data.","Algorithm = steps; model = what the learning process produces.","Machine Learning"],
+["Training and Testing","Training teaches a model using examples. Testing checks how well it works on examples it has not learned from.","If a model is tested only on its training examples, its score may look better than its real performance.","Keep separate training and test data to check generalisation.","Machine Learning"],
+["Neural Networks","A neural network is a machine-learning model made of connected processing units called neurons.","It has input layers, hidden layers and an output layer. During training, it adjusts internal weights to reduce errors.","Neural networks are inspired loosely by brains, but they are not the same as a human brain.","Deep Learning"],
+["Deep Learning","Deep Learning uses neural networks with many layers.","It is useful for images, speech, language and other complex patterns. It often needs lots of data and computing power.","Deep Learning is a part of Machine Learning, which is a part of AI.","Deep Learning"],
+["Generative AI","Generative AI creates new content such as text, images, audio or code.","It learns patterns from training data and generates a new response based on your instructions and context.","Generated content can be incorrect, so important facts should be checked.","Modern AI"],
+["Large Language Models","An LLM is a model trained to process and generate human language.","It works with pieces of text called tokens and predicts likely next tokens based on context.","LLMs can explain and draft, but they can also make mistakes. Ask clear questions and verify important answers.","Modern AI"],
+["Prompt Engineering","Prompt engineering means writing instructions that help an AI produce a useful answer.","Include role, task, context, constraints and output format. Example: 'Explain photosynthesis to a Class 10 student in simple Hinglish using 5 bullet points.'","Clear context + specific task + expected format = better prompts.","Practical AI"],
+["APIs and AI Models","An API lets one software application communicate with another.","Your Python program can send a request to an AI service and receive a response. Many services require an API key; keep it private.","API = communication bridge between software systems.","Practical AI"],
+["Python Variables","A variable is a named place to store a value.","Example: age = 17 stores the number 17 under the name age. Text values are written inside quotes.","Use meaningful names such as student_name or total_marks.","Python"],
+["Python Data Types","A data type tells Python what kind of value is stored.","Common types: int (whole number), float (decimal), str (text), bool (True/False). Example: score = 95; name = 'Ali'.","The type affects what operations you can perform.","Python"],
+["Python Conditions","Conditions let a program choose between paths.","Example: if marks >= 35: print('Pass') else: print('Try again'). The condition is checked before choosing what to do.","Indentation matters in Python — it shows which lines belong to a block.","Python"],
+["Python Loops","A loop repeats a set of instructions.","A for loop can repeat once for each item in a collection. A while loop repeats while a condition remains true.","Loops reduce repeated code. Make sure a while loop can eventually stop.","Python"],
+["AI Ethics and Fairness","Responsible AI considers fairness, privacy, safety and transparency.","AI systems can reflect bias in their data. Avoid sharing sensitive personal details and check how AI decisions affect people.","Human review matters, especially for important decisions.","Responsible AI"],
+["Computer Vision","Computer Vision helps computers interpret images and video.","Examples include identifying objects in a photo, reading text from a scan and helping inspect manufacturing products.","Image models learn visual patterns from examples.","AI Applications"],
+["Natural Language Processing","NLP helps computers work with human language.","Examples include translation, speech-to-text, search and text classification.","Modern language models are one part of today's NLP landscape.","AI Applications"],
+["Build Your First AI Project","A project combines a problem, data or inputs, a method and an evaluation.","Start small: create a study-question helper using a fixed set of questions. Test it with different inputs and improve confusing answers.","Build, test, learn, improve — then document what your project can and cannot do.","Projects"]
+];
+let done=JSON.parse(localStorage.getItem('ama_done')||'[]'), current=0, quizIndex=0;
+const quizQs=[
+["Which statement best describes AI?",["A computer doing tasks such as pattern recognition","Only a robot with a human shape","A normal calculator"],0,"AI includes software that performs tasks such as recognising patterns; it does not need a robot body."],
+["Machine Learning mainly learns from…",["Random guesses only","Examples and data","A computer screen"],1,"ML algorithms use data to learn patterns."],
+["What is a dataset?",["A type of keyboard","An organised collection of data","A programming error"],1,"A dataset is an organised collection of information."],
+["What does an API do?",["Connects software systems","Charges a phone battery","Makes a screen brighter"],0,"An API provides a defined way for software to communicate."],
+["Which Python type stores text?",["int","str","bool"],1,"str is Python's string/text type."]
+];
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='home'||id==='profile')updateStats();if(id==='learn')renderLessons();if(id==='roadmap')renderRoadmap();window.scrollTo(0,0)}
+function renderLessons(){document.getElementById('lessonList').innerHTML=lessons.map((l,i)=>`<div class="card lesson"><div class="tile">${done.includes(i)?'✓':'📘'}</div><div class="grow"><b>${i+1}. ${l[0]}</b><div class="meta">${l[3]} · ${l[4]}</div></div><button onclick="openLesson(${i})">${done.includes(i)?'Review':'Open'}</button></div>`).join('')}
+function openLesson(i){current=i;const l=lessons[i];document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">Lesson ${i+1} of ${lessons.length} · ${l[4]}</div><h1>${l[0]}</h1><div class="card"><h3>Simple explanation</h3><p>${l[1]}</p><p>${l[2]}</p><div class="notice">${l[3]}</div></div><button class="btn" onclick="completeLesson(${i})">${done.includes(i)?'Completed ✓':'Mark lesson complete'}</button> <button class="btn secondary" onclick="startQuiz()">Take quiz</button><div class="section-head"><button class="back" onclick="openLesson(${Math.max(0,i-1)})">← Previous</button><button class="back" onclick="openLesson(${Math.min(lessons.length-1,i+1)})">Next →</button></div>`;show('lessonDetail')}
+function completeLesson(i){if(!done.includes(i)){done.push(i);localStorage.setItem('ama_done',JSON.stringify(done))}openLesson(i)}
+function updateStats(){let p=Math.round(done.length/lessons.length*100);['statDone','profileDone'].forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=id==='profileDone'?`${done.length} lessons completed`:done.length});document.getElementById('statPct').textContent=p+'%';document.getElementById('foundationBar').style.width=p+'%';document.getElementById('foundationPct').textContent=p+'%';document.getElementById('profileBar').style.width=p+'%';document.getElementById('profileText').textContent=`You have completed ${done.length} out of ${lessons.length} lessons.`}
+function startQuiz(){quizIndex=0;show('quiz');renderQuiz()}
+function renderQuiz(){let q=quizQs[quizIndex];document.getElementById('quizContent').innerHTML=`<div class="card"><div class="small muted">Question ${quizIndex+1} / ${quizQs.length}</div><h3 style="margin-top:10px">${q[0]}</h3>${q[1].map((a,i)=>`<button class="answer" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}<div id="quizFeedback"></div></div>`}
+function answerQuiz(i){let q=quizQs[quizIndex],f=document.getElementById('quizFeedback');document.querySelectorAll('.answer')[i].classList.add(i===q[2]?'correct':'wrong');f.innerHTML=`<div class="notice" style="margin-top:12px"><b>${i===q[2]?'Correct!':'Not quite.'}</b> ${q[3]}</div><button class="btn" style="margin-top:12px" onclick="${quizIndex<quizQs.length-1?'quizIndex++;renderQuiz()':"show('learn')"}">${quizIndex<quizQs.length-1?'Next question':'Finish quiz'}</button>`;document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function checkPython(){let v=document.getElementById('pyAnswer').value.trim().replace(/['"]/g,'');let f=document.getElementById('pyFeedback');f.textContent=v.toLowerCase()==='hello musab'?'Correct! print("Hello", name) displays: Hello Musab.':'Try again. Hint: print displays Hello followed by the value stored in name.';f.style.color=v.toLowerCase()==='hello musab'?'var(--good)':'var(--warn)'}
+function improvePrompt(){let p=document.getElementById('basicPrompt').value.trim();let r=document.getElementById('promptResult');if(!p){r.innerHTML='<p class="muted">Pehle apna prompt likhiye.</p>';return}r.innerHTML=`<div class="notice"><b>Improved prompt:</b><br><br>You are a patient teacher. ${p}. Explain in simple Hinglish for a beginner. Break the explanation into small steps, include one everyday example, define difficult words, and end with 3 short practice questions. If something is uncertain, say so clearly.</div><button class="btn secondary" style="margin-top:10px" onclick="copyPrompt()">Copy improved prompt</button>`;window.improvedPrompt=`You are a patient teacher. ${p}. Explain in simple Hinglish for a beginner. Break the explanation into small steps, include one everyday example, define difficult words, and end with 3 short practice questions. If something is uncertain, say so clearly.`}
+function copyPrompt(){navigator.clipboard?.writeText(window.improvedPrompt).then(()=>alert('Prompt copied!')).catch(()=>alert('Please select and copy the prompt manually.'))}
+function renderRoadmap(){let steps=[['1','Computer basics + internet','Understand files, operating systems, hardware and how the web works.'],['2','Python foundations','Variables, data types, conditions, loops, functions and practice.'],['3','Math for AI','Algebra, graphs, probability, statistics and basic linear algebra.'],['4','Data skills','Work with tables, clean data and create simple charts.'],['5','Machine Learning','Train simple models and evaluate their results.'],['6','Deep Learning + LLMs','Learn neural networks, language models and responsible use.'],['7','Build projects','Create, test and explain small AI projects.']];document.getElementById('roadmapList').innerHTML=steps.map(s=>`<div class="card row"><div class="tile">${s[0]}</div><div><b>${s[1]}</b><div class="small muted">${s[2]}</div></div></div>`).join('')}
+function resetProgress(){if(confirm('Reset all saved lesson progress on this device?')){done=[];localStorage.removeItem('ama_done');updateStats();renderLessons();alert('Progress reset.')}}
+renderLessons();renderRoadmap();updateStats();
+</script>
+</body></html>
